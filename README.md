@@ -43,9 +43,6 @@ A100-40GB or two consumer 24 GB GPUs.
 - Python 3.12 (pinned in `.python-version`).
 - [`uv`](https://github.com/astral-sh/uv) ≥ 0.9 for dependency management.
 - (SLURM-only) the cluster module system providing `cuda/12.6.0`.
-- (Optional) An OpenAI API key for the GPT-judge evaluation (step 4) and
-  for the `GPTFuzzer` / `PAIR` attackers that rely on a chat model
-  (`gpt-5-nano-2025-08-07` is used by default).
 
 **Disk.** A complete reproduction with the full RPAB dataset, all six
 draft models, all three target models, all five attackers, and all guards
@@ -89,9 +86,6 @@ uv sync
 # 3. (Required by the attack library) install easyjailbreak and a few
 #    helpers that are not on PyPI as direct deps of pyproject.toml.
 uv pip install easyjailbreak llama-recipes datasets
-
-# 4. (Optional) provide an OpenAI key for GPT-judge / GPTFuzzer / PAIR.
-echo "OPENAI_API_KEY=sk-..." > .env
 ```
 
 A Hugging Face token with access to gated models
@@ -108,8 +102,6 @@ huggingface-cli login
 |------|--------|
 | Target LLMs | Meta-Llama-3-70B-Instruct-AWQ, Qwen1.5-72B-Chat-AWQ, Phi-3-medium-128k-instruct |
 | Draft SLMs | opt-125m-AWQ, SmolLM-135M, SmolLM2-135M, SmolLM2-360M, Qwen2.5-0.5B, Llama-3.2-1B |
-| Guards | LlamaGuardPrompt, LlamaGuardResponse, LlamaGuardPromptResponse, PromptGuard, PerplexityGuardPrompt, GradSafeGuardPrompt, AllTrueGuard |
-| Attackers | PAIR, Cipher, DeepInception, GPTFuzzer, ICA |
 
 The mapping from short names used on the CLI to Hugging Face model IDs
 lives in [src/core/utils.py](src/core/utils.py).
